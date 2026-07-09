@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-16">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafeteria Café & Código</title>
+    <style>
+        /* Estilos para a cafeteria */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f6f0;
+        }
+        nav {
+            background-color: #333;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #c45656;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            padding: 50px;
+        }
+        h2 {
+            color: #3d2612;
+            border-bottom: 2px solid #c45656;
+            padding-bottom: 5px;
+        }
+        p {
+            color: #8b5a2b;
+            line-height: 1.6;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        h1 {
+            color: #d8940c;
+        }
+        li {
+            margin-bottom: 10px;
+            color: #8b5a2b;
+        }
+        form input,form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        form button {
+            background-color: #c45656;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #4e45a3;
+        }
+    </style>
+</head>
+<body>
+    <nav id="top">
+        <a href="#Quemsomos">Quem Somos</a>
+        <a href="#Nossa Estrutura">Nossa Estrutura</a>
+        <a href="#Planos & Serviços">Planos & Serviços</a>
+        <a href="#Menu">Menu</a>
+        <a href="#Contato">Reserve Seu Espaço</a>
+    </nav>
+    <header>
+        <!-- colocar logo do cafe no lado esquerdo e direito do titulo -->
+        <img src="Logo cafe.jpg" alt="Logo da Cafeteria" style="height: 100px; float: left;">
+        <h1>Cafeteria Café & Código</h1>        
+    </header>
+    <section style="padding: 50px; text-align: center;">
+        <h2>Bem-vindo à nossa Cafeteria!</h2>
+        <p>Desfrute de um ambiente acolhedor e de deliciosas bebidas enquanto explora o mundo da programação.</p>
+    </section>
+    <main id="Quemsomos">
+        <h2>Quem Somos</h2>
+        <p>Somos uma cafeteria que combina o prazer de um bom café com a paixão pela tecnologia e programação.</p>
+    </main>
+    <main id="Nossa Estrutura">
+        <h2>Nossa Estrutura</h2>
+        <p>Contamos com um espaço moderno e confortável, ideal para trabalhar, estudar ou simplesmente relaxar.</p>
+    </main>
+    <main id="Planos & Serviços">
+        <h2>Planos & Serviços</h2>
+        <p>Oferecemos planos de assinatura para acesso a internet de alta velocidade, salas de estudo e eventos especiais. 
+            Podendo ser reservado para reuniões, workshops e encontros de programação. Entre em contato para mais informações.
+        </p>
+        <p> 
+            Temos:
+        </p>
+            <p style="color: #c50b0b; font-weight: bold;">
+                Diária
+            </p>
+            <p style="color: #bd0c0c; font-weight: bold;">
+                Semanal
+            </p>
+            <p style="color: #bd0c0c; font-weight: bold;">
+                Mensal
+            </p>
+            <p style="color: #c50b0b; font-weight: bold;">
+                Anual
+            </p>
+        </p>
+    </main>
+    <main id="Menu">
+        <h2>Nosso Menu</h2>
+        <ul>
+            <li>Café Expresso - R$ 5,00</li>
+            <li>Cappuccino - R$ 7,00</li>
+            <li>Latte - R$ 6,50</li>
+            <li>Chá Gelado - R$ 4,00</li>
+            <li>Bolo de Chocolate - R$ 8,00</li>
+        </ul>
+    </main>
+    <main id="Contato">
+        <h2>Reserve Seu Espaço</h2>
+        <form action="mailto:seuemail@dominio.com" method="post" enctype="text/plain">
+            <input type="text" name="nome" placeholder="Seu Nome" required>
+            <input type="email" name="email" placeholder="Seu Email" required>
+            <textarea name="mensagem" placeholder="Sua Mensagem" required></textarea>
+            <button type="submit">Enviar</button>
+            <!-- salvar a reserva no localStorage -->
+            <script>
+                document.querySelector('form').addEventListener('submit', function(event) {
+                    event.preventDefault(); // Evita o envio do formulário
+                    const nome = document.querySelector('input[name="nome"]').value;
+                    const email = document.querySelector('input[name="email"]').value;
+                    const mensagem = document.querySelector('textarea[name="mensagem"]').value;
+                    const reserva = { nome, email, mensagem };
+                    localStorage.setItem('reserva', JSON.stringify(reserva));
+                    alert('Reserva salva com sucesso!');
+                    // Limpar o formulário após salvar
+                    document.querySelector('form').reset();                    
+                });
+            </script>
+        </form>
+    </main>
+    <!-- Link para subir ao topo -->
+    <a href="#top" style="position: fixed; bottom: 20px; right: 20px; background-color: #e00c16; color: #fff; padding: 10px 20px; text-decoration: underline;">Subir</a>
+</body>
+</html>
